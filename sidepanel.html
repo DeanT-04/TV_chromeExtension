@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenCode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">OPEN<span class="logo-accent">CODE</span></span>
+      </div>
+      <div class="status-indicator" id="statusDot" title="Idle"></div>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" id="clearBtn" title="Clear chat">⌫</button>
+      <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- Settings Panel (hidden by default) -->
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-title">Configuration</div>
+    <label class="settings-label">Anthropic API Key</label>
+    <div class="api-key-row">
+      <input type="password" id="apiKeyInput" class="settings-input" placeholder="sk-ant-api03-..." spellcheck="false" />
+      <button class="save-btn" id="saveApiKey">Save</button>
+    </div>
+    <div class="settings-hint">Your key is stored locally only — never sent anywhere except the Anthropic API.</div>
+    <div class="settings-divider"></div>
+    <div class="settings-label">Quick Actions</div>
+    <div class="quick-actions">
+      <button class="quick-btn" data-prompt="Take a screenshot and tell me what you see on the current chart">👁 Describe chart</button>
+      <button class="quick-btn" data-prompt="What is the current symbol and timeframe?">📊 Chart info</button>
+      <button class="quick-btn" data-prompt="Open the Pine Script editor">✏️ Open Pine Editor</button>
+      <button class="quick-btn" data-prompt="Open the Strategy Tester">📈 Strategy Tester</button>
+    </div>
+  </div>
+
+  <!-- Chat Messages -->
+  <main class="chat-area" id="chatArea">
+    <div class="welcome">
+      <div class="welcome-icon">◈</div>
+      <div class="welcome-title">OpenCode</div>
+      <div class="welcome-sub">AI Algo Trading Assistant</div>
+      <div class="welcome-examples">
+        <div class="example-group">
+          <div class="example-label">SIMPLE</div>
+          <div class="example" data-prompt="Change the symbol to BTCUSDT">"Change to Bitcoin"</div>
+          <div class="example" data-prompt="Change the timeframe to 1 hour chart">"Switch to 1H chart"</div>
+          <div class="example" data-prompt="Add AAPL to my watchlist">"Add AAPL to watchlist"</div>
+        </div>
+        <div class="example-group">
+          <div class="example-label">INTERMEDIATE</div>
+          <div class="example" data-prompt="Draw support and resistance lines on the current chart based on recent price action">"Draw S/R lines"</div>
+          <div class="example" data-prompt="Create a Pine Script indicator that displays the Asian, London, and New York trading sessions with colored background boxes. Add it to the chart.">"Add sessions indicator"</div>
+        </div>
+        <div class="example-group">
+          <div class="example-label">ADVANCED</div>
+          <div class="example" data-prompt="Create a complete EMA crossover strategy in Pine Script with RSI filter, then add it to the chart and open the Strategy Tester">"Build EMA strategy"</div>
+          <div class="example" data-prompt="Help me optimise the strategy currently on my chart by reviewing the Strategy Tester report and suggesting parameter improvements">"Optimise strategy"</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Input Area -->
+  <footer class="input-area">
+    <div class="input-wrapper">
+      <textarea
+        id="msgInput"
+        class="msg-input"
+        placeholder="Tell me what to do..."
+        rows="1"
+        spellcheck="true"
+      ></textarea>
+      <button class="send-btn" id="sendBtn" disabled>
+        <span class="send-icon">▶</span>
+      </button>
+    </div>
+    <div class="input-meta">
+      <span class="model-label">claude-sonnet-4 · tool use</span>
+      <span class="stop-btn" id="stopBtn" style="display:none">■ Stop</span>
+    </div>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
